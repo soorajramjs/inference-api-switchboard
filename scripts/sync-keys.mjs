@@ -1,4 +1,5 @@
-// npm run sync-keys
+// npm run sync-keys                 -> every filled-in value
+// npm run sync-keys -- APP_KEYS     -> only the names you list
 // Copies every filled-in value from your PRIVATE keys file into the Vercel project's
 // Production environment variables. Values go through stdin, never the command line.
 // One-time setup first: `npx vercel login` and `npx vercel link` inside this folder.
@@ -13,14 +14,15 @@ if (!fs.existsSync(path.join(root, ".vercel", "project.json"))) {
 }
 const { file, keys } = loadKeys();
 const skip = new Set(["KEYS_FILE"]);
+const only = process.argv.slice(2); // e.g. `npm run sync-keys -- APP_KEYS` syncs just that one
 const run = (args, input) =>
   spawnSync("npx", ["vercel", ...args], { cwd: root, input, encoding: "utf8", shell: process.platform === "win32" });
 
 let n = 0;
 for (const [name, value] of Object.entries(keys)) {
-  if (skip.has(name) || !value) continue;
-  run(["env", "rm", name, "production", "--yes"]);
-  const r = run(["env", "add", name, "production"], value);
+  if (skip.has(name) || !value || (only.length && !only.includes(name))) continue;
+  // --force overwrites an existing value; --sensitive keeps it unreadable in Vercel's UI.
+  const r = run(["env", "add", name, "--environment", "production", "--force", "--sensitive", "--yes"], value);
   if (r.status === 0) {
     n++;
     console.log(`  set ${name}`);
