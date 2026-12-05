@@ -7,13 +7,17 @@ const sans = IBM_Plex_Sans_Condensed({ subsets: ["latin"], weight: ["400", "600"
 
 export const metadata: Metadata = {
   title: "Inference Switchboard",
-  description: "One endpoint for every app: routes AI calls across free providers with fallback, quotas and alerts.",
+  description: "One endpoint for every app: routes AI calls across free providers with fallback, quotas and alerts. By Sooraj Ram.",
+  authors: [{ name: "Sooraj Ram" }],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${mono.variable} ${sans.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <footer className="byline">By Sooraj Ram</footer>
+      </body>
     </html>
   );
 }

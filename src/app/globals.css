@@ -108,3 +108,5 @@ td { padding: 9px 10px 9px 0; border-top: 1px solid var(--rule); vertical-align:
 .spark { display: flex; align-items: flex-end; gap: 2px; height: 40px; margin: 10px 0 6px; border-bottom: 1px solid var(--rule); }
 .spark i { flex: 1; background: var(--ink); min-height: 2px; display: block; }
 .spark i:last-child { background: var(--green); }
+
+.byline { text-align: center; margin: 28px auto 36px; font-family: var(--mono), monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
