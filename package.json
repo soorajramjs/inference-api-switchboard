@@ -1,0 +1,26 @@
+{
+  "name": "inference-switchboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "check": "node scripts/check.mjs",
+    "new-app-key": "node scripts/new-app-key.mjs",
+    "sync-keys": "node scripts/sync-keys.mjs",
+    "try": "node scripts/try.mjs",
+    "notify": "node scripts/notify.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}
