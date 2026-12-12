@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-05",
+  "version": "2026-12-12",
   "note": "Free-tier limits change often. 'verified: false' means the model id or limit is a best guess - run `npm run check` with your keys to confirm. Limits are per account, so one key per provider is enough.",
   "providers": [
     {
@@ -118,6 +118,17 @@
       "note": "own daily quota, separate from flash-lite-latest; limit not confirmed"
     },
     {
+      "id": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "limits": {
+        "rpd": 500
+      },
+      "longContext": true,
+      "verified": true,
+      "note": "own daily quota (500/day per API quota error reports); rpm not published"
+    },
+    {
       "id": "gemini-flash",
       "provider": "gemini",
       "model": "gemini-flash-latest",
@@ -229,7 +240,8 @@
         ],
         [
           "gemini-flash-lite",
-          "gemini-3.1-flash-lite"
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite"
         ],
         [
           "groq-qwen",
@@ -254,7 +266,8 @@
         ],
         [
           "gemini-flash",
-          "gemini-flash-lite"
+          "gemini-flash-lite",
+          "gemini-3.5-flash-lite"
         ],
         [
           "cf-llama-70b",
@@ -277,7 +290,8 @@
       "tiers": [
         [
           "gemini-flash-lite",
-          "gemini-3.1-flash-lite"
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite"
         ],
         [
           "gemini-flash",
@@ -302,7 +316,8 @@
         ],
         [
           "gemini-flash-lite",
-          "gemini-3.1-flash-lite"
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite"
         ],
         [
           "cf-llama-70b",
