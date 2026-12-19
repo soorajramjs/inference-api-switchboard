@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12",
+  "version": "2026-12-19",
   "note": "Free-tier limits change often. 'verified: false' means the model id or limit is a best guess - run `npm run check` with your keys to confirm. Limits are per account, so one key per provider is enough.",
   "providers": [
     {
@@ -8,7 +8,7 @@
       "baseUrl": "https://api.groq.com/openai/v1",
       "keyEnv": "GROQ_API_KEY",
       "signup": "https://console.groq.com/keys",
-      "notes": "Limits are per model and per organisation. Check console.groq.com/settings/limits for your real free numbers."
+      "notes": "Limits are per model and per organisation. Free plan (Dec 2026): 10 requests/min, 100/day, 8,000 tokens/min, 200,000 tokens/day per model - confirmed by Groq response headers. Check console.groq.com/settings/limits."
     },
     {
       "id": "gemini",
@@ -61,8 +61,8 @@
       "provider": "groq",
       "model": "openai/gpt-oss-120b",
       "limits": {
-        "rpm": 30,
-        "rpd": 1000,
+        "rpm": 10,
+        "rpd": 100,
         "tpm": 8000,
         "tpd": 200000
       },
@@ -73,8 +73,8 @@
       "provider": "groq",
       "model": "openai/gpt-oss-20b",
       "limits": {
-        "rpm": 30,
-        "rpd": 1000,
+        "rpm": 10,
+        "rpd": 100,
         "tpm": 8000,
         "tpd": 200000
       },
@@ -85,8 +85,8 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "limits": {
-        "rpm": 30,
-        "rpd": 1000,
+        "rpm": 10,
+        "rpd": 100,
         "tpm": 8000,
         "tpd": 200000
       },

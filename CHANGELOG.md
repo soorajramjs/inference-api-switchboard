@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-19
+
+- **Corrected Groq's free limits** for all three Groq models (`gpt-oss-120b`, `gpt-oss-20b`, `qwen3.8-27b`). Groq's own response headers on this account now report **100 requests/day** and 8,000 tokens/minute per model. Groq's rate-limits page lists 10 requests/minute. The file had 1,000/day and 30/minute. The router now stops sending to Groq at its real limit and moves on to Gemini/Cloudflare. Before, it would have kept sending calls that Groq refused with 429 errors, and those failures could pause the lanes.
+- Real free capacity on Groq is about 300 calls/day across the three models, not about 3,000. The other providers' calls/day are unchanged. Token limits (200,000/day per model) are unchanged.
+- Checked every model: all are listed and answering. Gemini Flash and Gemma gave one-off 503 "overloaded" errors, and OpenRouter Gemma gave a one-off 429 "rate-limited upstream". Both are normal. No models retired, no key problems, no sign of charges.
+- No model changes. Tested Cloudflare `gemma-4-26b-a4b-it`: it works, but it uses the same shared 10,000-neuron pool and gave no clear gain, so it was not added. Google publishes no per-model free numbers outside AI Studio, so the Gemini limits were left as they are. OpenRouter (50/day, 20/min) and Cloudflare (10,000 neurons/day) match their docs.
+
+Suggested commit message: `Correct Groq free limits to 100 req/day, 10 req/min per model (from Groq headers)`
+
 ## 2026-12-12
 
 - **Added Gemini 3.5 Flash-Lite** (`gemini-3.5-flash-lite`, Google AI Studio free tier). It has its own daily quota, separate from the other Flash-Lite models, so it adds about 500 free calls a day. Google's quota errors report a limit of 500 requests/day. Google doesn't publish its per-minute limit, so none is set. It answered a direct test in about 0.7 s.
