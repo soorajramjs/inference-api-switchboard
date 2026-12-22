@@ -2,7 +2,7 @@ import { lanes, models, providers, poolOf } from "@/core/registry";
 import PatchPanel from "./PatchPanel";
 
 // Sister project. Swap in its live address once it's deployed.
-const GPU_SWITCHBOARD_URL = "https://github.com/soorajramjs";
+const GPU_SWITCHBOARD_URL = "https://gpu-switchboard.vercel.app";
 const REPO_URL = "https://github.com/soorajramjs/inference-api-switchboard";
 const TOKENS_PER_CALL = 1000; // rough average, used only for the headline token figure
 
