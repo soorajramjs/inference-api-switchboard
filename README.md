@@ -120,6 +120,10 @@ The [setup guide](docs/setup.md) walks through keys, testing and deploying to Ve
 | `src/core/` | Routing, quotas, health checks, alerts, reports |
 | `scripts/` | `check`, `try`, `new-app-key`, `sync-keys`, `notify` |
 
+## Try this as well
+
+**[GPU Switchboard](https://github.com/soorajramjs/gpu-switchboard)**: a graphics card for people who don't have one. Hand over heavy jobs (sorting thousands of rows, search by meaning, transcripts, images), close the laptop, collect the results. Free GPU hours on your own account, no card.
+
 ## License
 
 MIT. Use it, fork it, build your own.
